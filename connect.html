@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect | Terrance Barksdale</title>
+<meta name="description" content="Connect with Terrance Barksdale, author, photographer and creative entrepreneur.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080808;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+main{
+ max-width:480px;
+ margin:auto;
+ padding:40px 24px;
+}
+.logo{
+ color:#d4b477;
+ font-size:48px;
+ font-weight:900;
+ letter-spacing:-4px;
+}
+.portrait{
+ width:145px;
+ height:145px;
+ object-fit:cover;
+ border-radius:50%;
+ border:2px solid #d4b477;
+ margin:24px auto 10px;
+}
+h1{
+ font-size:28px;
+ letter-spacing:1px;
+}
+.subtitle{
+ color:#aaa;
+ font-size:12px;
+ line-height:1.8;
+ letter-spacing:2px;
+}
+.tagline{
+ color:#d4b477;
+ margin:24px 0;
+}
+.button{
+ display:block;
+ width:100%;
+ padding:16px;
+ margin:12px 0;
+ border:1px solid #8b754d;
+ border-radius:8px;
+ color:#fff;
+ background:#151515;
+ text-decoration:none;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.button:hover{
+ background:#d4b477;
+ color:#080808;
+}
+.primary{
+ background:#d4b477;
+ color:#080808;
+}
+.qr{
+ width:150px;
+ background:white;
+ padding:8px;
+ border-radius:8px;
+ margin-top:24px;
+}
+footer{
+ color:#888;
+ font-size:11px;
+ letter-spacing:2px;
+ margin-top:35px;
+}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">TB.</div>
+
+<img class="portrait"
+ src="assets/portrait.jpg"
+ alt="Terrance Barksdale">
+
+<h1>TERRANCE BARKSDALE</h1>
+
+<p class="subtitle">
+ AUTHOR / PHOTOGRAPHER<br>
+ GRAPHIC DESIGNER / CREATIVE ENTREPRENEUR
+</p>
+
+<p class="tagline">
+ One identity. Multiple disciplines.
+</p>
+
+<button class="button primary" onclick="saveContact()">
+ Save My Contact
+</button>
+
+<a class="button" href="index.html">
+ Official Website
+</a>
+
+<a class="button" href="index.html#books">
+ Published Books
+</a>
+
+<a class="button" href="early-cut.html">
+ THE EARLY CUT
+</a>
+
+<a class="button"
+ href="https://www.instagram.com/terranceb_official/">
+ Instagram
+</a>
+
+<a class="button"
+ href="https://www.pexels.com/@perfect-lens/">
+ Photography Portfolio
+</a>
+
+<a class="button" href="index.html#press">
+ Press &amp; Media
+</a>
+
+<a class="button"
+ href="mailto:tb7021000@gmail.com">
+ Business Inquiries
+</a>
+
+<button class="button" onclick="shareCard()">
+ Share My Digital Card
+</button>
+
+<img class="qr" src="tb-connect-qr.png"
+ alt="Scan to open my digital business card">
+
+<p style="font-size:12px;color:#aaa">
+ SCAN. CONNECT. CREATE.
+</p>
+
+<footer>
+ TB. OFFICIAL / DALLAS, TEXAS
+</footer>
+</main>
+
+<script>
+function saveContact(){
+ const vcard=[
+ "BEGIN:VCARD",
+ "VERSION:3.0",
+ "N:Barksdale;Terrance;;;",
+ "FN:Terrance Barksdale",
+ "TITLE:Author and Creative Entrepreneur",
+ "EMAIL:tb7021000@gmail.com",
+ "URL:https://terrancebarksdale.github.io/",
+ "END:VCARD"
+ ].join("\r\n");
+
+ const blob=new Blob([vcard],{
+  type:"text/vcard;charset=utf-8"
+ });
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="Terrance-Barksdale.vcf";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function shareCard(){
+ const url="https://terrancebarksdale.github.io/connect.html";
+ try{
+  if(navigator.share){
+   await navigator.share({
+    title:"Terrance Barksdale | Connect",
+    url:url
+   });
+  }else{
+   await navigator.clipboard.writeText(url);
+   alert("Digital business card link copied.");
+  }
+ }catch(e){
+  if(e.name!=="AbortError"){
+   window.prompt("Copy my digital card link:",url);
+  }
+ }
+}
+</script>
+</body>
+</html>
