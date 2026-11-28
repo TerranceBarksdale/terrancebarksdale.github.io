@@ -1,3 +1,219 @@
+
+<!-- EXPLORE TB. DIGITAL CONCIERGE -->
+<style>
+#tb-launch {
+ position:fixed;
+ bottom:24px;
+ right:24px;
+ z-index:9998;
+ background:#101010;
+ color:#d4b477;
+ border:1px solid #d4b477;
+ border-radius:50px;
+ padding:16px 22px;
+ font-weight:900;
+ cursor:pointer;
+ box-shadow:0 6px 30px #0005;
+}
+#tb-concierge {
+ position:fixed;
+ bottom:90px;
+ right:24px;
+ width:min(350px,calc(100vw - 48px));
+ max-height:75vh;
+ overflow:auto;
+ z-index:9999;
+ background:#141414;
+ color:#fff;
+ border:1px solid #a88b56;
+ border-radius:16px;
+ box-shadow:0 10px 50px #0008;
+ font-family:Arial,sans-serif;
+}
+#tb-concierge[hidden] {display:none;}
+.tb-chat-header {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:18px;
+ border-bottom:1px solid #444;
+}
+.tb-chat-logo {
+ background:#080808;
+ border:1px solid #d4b477;
+ border-radius:10px;
+ color:#d4b477;
+ font-size:25px;
+ font-weight:900;
+ padding:12px;
+}
+.tb-chat-body {padding:18px;}
+#tb-concierge button {
+ font-family:inherit;
+ cursor:pointer;
+}
+.tb-chat-option {
+ display:block;
+ width:100%;
+ margin:9px 0;
+ padding:12px;
+ border:1px solid #555;
+ border-radius:8px;
+ background:#222;
+ color:#fff;
+ text-align:left;
+ font-size:14px;
+}
+.tb-chat-option:hover {
+ border-color:#d4b477;
+ color:#d4b477;
+}
+#tb-answer {
+ margin-top:15px;
+ line-height:1.6;
+ font-size:14px;
+}
+#tb-answer a {
+ display:block;
+ background:#d4b477;
+ color:#111;
+ padding:10px;
+ margin-top:12px;
+ border-radius:6px;
+ text-align:center;
+ text-decoration:none;
+ font-weight:bold;
+}
+#tb-close {
+ margin-left:auto;
+ background:transparent;
+ border:0;
+ color:#fff;
+ font-size:24px;
+}
+</style>
+
+<button id="tb-launch" type="button"
+ aria-controls="tb-concierge"
+ aria-expanded="false">
+ EXPLORE TB.
+</button>
+
+<aside id="tb-concierge" hidden
+ aria-label="Explore TB digital concierge">
+ <div class="tb-chat-header">
+  <div class="tb-chat-logo">TB.</div>
+  <div>
+   <strong>EXPLORE TB.</strong><br>
+   <small style="color:#d4b477">
+    Your digital concierge
+   </small>
+  </div>
+  <button id="tb-close" type="button"
+   aria-label="Close concierge">&times;</button>
+ </div>
+
+ <div class="tb-chat-body">
+  <p>Welcome to my official website.
+  What would you like to explore today?</p>
+
+  <button class="tb-chat-option" data-topic="about">
+   Meet Terrance Barksdale
+  </button>
+  <button class="tb-chat-option" data-topic="books">
+   Explore my books
+  </button>
+  <button class="tb-chat-option" data-topic="horror">
+   Read THE EARLY CUT
+  </button>
+  <button class="tb-chat-option" data-topic="photos">
+   Explore my photography
+  </button>
+  <button class="tb-chat-option" data-topic="press">
+   Press and media
+  </button>
+  <button class="tb-chat-option" data-topic="business">
+   Business and collaborations
+  </button>
+
+  <div id="tb-answer" aria-live="polite"></div>
+
+  <p style="font-size:10px;color:#aaa;margin-top:20px">
+   TB. OFFICIAL / INTERACTIVE GUIDE
+  </p>
+ </div>
+</aside>
+
+<script>
+(function(){
+ const panel=document.getElementById('tb-concierge');
+ const launch=document.getElementById('tb-launch');
+ const answer=document.getElementById('tb-answer');
+
+ const topics={
+  about:[
+   "Published author, photographer, graphic designer and creative entrepreneur. One identity. Multiple disciplines.",
+   "#about","Discover my story"
+  ],
+  books:[
+   "Explore Quietly Larger Than Life and Be Careful What You Post, my psychological suspense thriller.",
+   "#books","Explore published works"
+  ],
+  horror:[
+   "19 films. 44 pages. No mercy. Discover my independent digital horror publication, completely free.",
+   "early-cut.html","Read THE EARLY CUT"
+  ],
+  photos:[
+   "Independent photography with over 54 million views worldwide. Explore my visual portfolio.",
+   "#photography","Beyond the lens"
+  ],
+  press:[
+   "Explore selected editorial interviews, published features and media recognition.",
+   "#press","View press coverage"
+  ],
+  business:[
+   "Let's create something. Explore photography, fashion, lifestyle, editorial and brand partnership opportunities.",
+   "#partnerships","Explore collaborations"
+  ]
+ };
+
+ function toggle(open){
+  panel.hidden=!open;
+  launch.setAttribute('aria-expanded',String(open));
+  if(open)document.getElementById('tb-close').focus();
+  else launch.focus();
+ }
+
+ launch.addEventListener('click',function(){
+  toggle(panel.hidden);
+ });
+
+ document.getElementById('tb-close')
+ .addEventListener('click',function(){
+  toggle(false);
+ });
+
+ panel.addEventListener('keydown',function(e){
+  if(e.key==='Escape')toggle(false);
+ });
+
+ document.querySelectorAll('.tb-chat-option')
+ .forEach(function(button){
+  button.addEventListener('click',function(){
+   const topic=topics[button.dataset.topic];
+   answer.textContent=topic[0];
+
+   const link=document.createElement('a');
+   link.href=topic[1];
+   link.textContent=topic[2];
+   link.addEventListener('click',function(){
+    toggle(false);
+   });
+   answer.appendChild(link);
+  });
+ });
+})();
+</script>
 <!doctype html>
 <html lang="en">
 <head>
