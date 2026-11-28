@@ -248,6 +248,21 @@ function enableAnalytics(){
 }
 </script>
 </head>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tb-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TB. Official">
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("/sw.js")
+      .catch(function(error) {
+        console.log("App registration:", error);
+      });
+  });
+}
+</script>
+
 <body>
 <header>
 <a href="index.html" style="font-size:30px;font-weight:900;text-decoration:none">TB.</a>
